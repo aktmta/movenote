@@ -1,0 +1,194 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>이사노트 이사 준비 계산기</title>
+<meta name="claude:search" content="이삿날을 넣으면 이사 한 달 전부터 이사 뒤 2주까지 할 일을 실제 날짜로 정리해 주는 이사 준비 계산기예요. 전입신고 기한과 과태료, 세입자의 확정일자와 등기부 확인을 알려 주고, 인터넷을 새 집으로 옮길 때와 해지하고 새로 가입할 때 총비용을 비교하며, 이사업체 계약 전 체크리스트도 있어요. 크래프트지 색 배경에 짙은 초록과 황토색 강조를 쓴 모바일용 페이지예요.">
+<meta name="description" content="이삿날만 넣으면 날짜별 할 일, 전입신고 기한, 인터넷 이전과 신규 가입 비용 비교, 이사업체 계약 전 체크까지 한 번에.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3ede2;font-family:-apple-system,'Pretendard','Noto Sans KR',sans-serif;color:#1d2420}
+.wrap{max-width:520px;margin:0 auto;padding:22px 14px 48px}
+.ad{background:#fff;border:1.5px solid #b5502a;border-radius:10px;padding:10px 12px;margin:0 0 14px;font-size:15px;line-height:1.5;color:#8f3a18;font-weight:700;word-break:keep-all}
+.brand{display:inline-block;background:#173f35;color:#f2c36b;font-weight:800;font-size:12.5px;padding:4px 10px;border-radius:7px;margin:0 4px}
+h1{font-size:22px;margin:10px 4px 4px}.lead{color:#555;font-size:14px;margin:0 4px 12px;line-height:1.55}
+.box{background:#fff;border-radius:14px;padding:14px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+h2{font-size:16px;margin:0 0 10px}
+label.f{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13.5px;margin:7px 0}
+label.f span{flex:1;color:#333}label.f small{color:#999;font-size:11.5px;display:block}
+input[type=number],input[type=date],select{width:48%;padding:8px;border:1px solid #ddd;border-radius:8px;font-size:14px;text-align:right;background:#fff;color:#1d2420;font-family:inherit}
+select,input[type=date]{text-align:left}
+.chk{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.chk label{display:flex;align-items:center;gap:7px;font-size:13.5px;background:#f6f3ec;border-radius:9px;padding:9px 10px}
+.chk input,.todo input,.cl input{width:18px;height:18px;accent-color:#173f35;flex:none}
+.tabs{display:flex;gap:6px;margin:10px 0}.tabs button{flex:1;min-width:0;padding:9px 4px;border:0;border-radius:10px;background:#e6dfd1;color:#1d2420;font-weight:700;font-size:13px;font-family:inherit}
+.tabs button.on{background:#173f35;color:#fff}
+.dl{background:#173f35;color:#fff}.dl .k{color:#f2c36b;font-size:12.5px;font-weight:700}.dl .v{font-size:22px;font-weight:800;margin:3px 0}.dl p{margin:4px 0 0;font-size:12.5px;color:#cfe0d8;line-height:1.55}
+.day{margin:14px 0 4px;font-size:12.5px;font-weight:800;color:#173f35;display:flex;gap:6px;align-items:center}
+.day .d{background:#f2c36b;color:#1d2420;border-radius:6px;padding:1px 7px}.day.past .d{background:#e5a39a}
+.todo{display:flex;gap:9px;align-items:flex-start;padding:7px 2px;border-bottom:1px solid #f0ece4}
+.todo b{font-size:14px;display:block}.todo small{font-size:12px;color:#777;line-height:1.5;display:block;margin-top:2px}
+.todo.done b{text-decoration:line-through;color:#999}.todo .now{font-size:11px;color:#c0392b;font-weight:700;margin-left:4px}
+.todo.warn b{color:#b5502a}
+.res{font-size:14px;line-height:1.7}.big{font-size:20px;font-weight:800;color:#173f35}
+.row{display:flex;justify-content:space-between;font-size:13.5px;margin:6px 0 3px}.bar{height:11px;border-radius:6px;background:#173f35}.bar.b{background:#d9a94f}
+.tip{background:#f6f3ec;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.6;margin-top:10px}
+.note{font-size:12px;color:#777;line-height:1.6}
+.cl{display:flex;gap:9px;align-items:flex-start;padding:8px 2px;border-bottom:1px solid #f0ece4;font-size:14px}.cl small{display:block;color:#777;font-size:12px;margin-top:2px;line-height:1.5}
+.num{display:flex;gap:10px;align-items:baseline;padding:8px 0;border-bottom:1px solid #f0ece4;font-size:13px;line-height:1.5}.num b{font-size:18px;color:#173f35;min-width:72px}
+.cta{display:none;margin-top:12px;text-align:center}.cta a{display:block;background:#173f35;color:#fff;padding:13px;border-radius:12px;text-decoration:none;font-weight:700}
+.cta p{font-size:11.5px;color:#888;margin:6px 0 0}
+.foot{text-align:center;color:#888;font-size:11.5px;margin-top:26px;line-height:1.6}
+</style></head><body><div class="wrap">
+<p class="ad">[광고] 이 페이지에는 인터넷 가입 제휴 링크가 있으며, 이사노트가 소정의 수수료를 받습니다.</p>
+<span class="brand">이사노트</span>
+<h1>이사, 뭐부터 할까?</h1>
+<p class="lead">이삿날을 넣으면 할 일을 날짜별로 정리해 드려요. 인터넷을 옮길지 새로 가입할지도 계산해요.</p>
+
+<div class="tabs"><button id="t1" class="on" onclick="tab(1)">날짜별 할 일</button><button id="t2" onclick="tab(2)">인터넷 이사</button><button id="t3" onclick="tab(3)">업체 계약 전</button></div>
+
+<div id="p1">
+<div class="box"><h2>우리 집 이사</h2>
+<label class="f"><span>이삿날</span><input id="mv" type="date"></label>
+<label class="f"><span>새 집은</span><select id="own"><option value="rent">전세·월세 (세입자)</option><option value="buy">내 집 (매매)</option><option value="etc">기타</option></select></label>
+<div class="chk">
+<label><input type="checkbox" id="cNet" checked>인터넷·TV 옮기기</label>
+<label><input type="checkbox" id="cGas" checked>도시가스 쓰는 집</label>
+<label><input type="checkbox" id="cCar">자동차 있음</label>
+<label><input type="checkbox" id="cKid">학교 다니는 아이</label>
+</div></div>
+<div class="box dl" id="dl"></div>
+<div class="box"><h2>날짜별 할 일</h2><div id="tl"></div>
+<div class="cta" id="moveCta"><a id="moveA" href="#" target="_blank" rel="noopener sponsored">방문 견적 2곳 무료로 받아보기</a><p>[광고] 제휴 링크입니다. 이사노트가 소정의 수수료를 받습니다.</p></div>
+<p class="note" style="margin-top:10px">다 한 일은 체크해 두세요. 법·요금은 바뀔 수 있어서, 최종 기준은 정부24·주민센터·통신사 안내예요.</p>
+</div>
+</div>
+
+<div id="p2" style="display:none">
+<div class="box"><h2>지금 쓰는 인터넷</h2>
+<label class="f"><span>통신사</span><select id="car"><option value="KT">KT</option><option value="SK">SK브로드밴드</option><option value="LG">LG유플러스</option></select></label>
+<label class="f"><span>상품</span><select id="prod"><option value="n">인터넷만</option><option value="t">인터넷+TV</option></select></label>
+<label class="f"><span>설치 시간</span><select id="when"><option value="0">평일 낮</option><option value="1">주말·공휴일·야간</option></select></label>
+<label class="f"><span>지금 월 요금 (원)</span><input id="pA" type="number" value="33000" step="1000"></label>
+<label class="f"><span>비교 기간 (개월)</span><input id="mo" type="number" value="24" min="1" max="60"></label>
+</div>
+<div class="box"><h2>A. 새 집으로 옮기기</h2>
+<label class="f"><span>이전 설치비 (원)<small>위 선택에 맞춰 자동 입력</small></span><input id="fA" type="number" step="100"></label>
+</div>
+<div class="box"><h2>B. 해지하고 새로 가입</h2>
+<label class="f"><span>위약금 (원)<small>예시값 · 통신사 앱에서 조회</small></span><input id="pen" type="number" value="150000" step="1000"></label>
+<label class="f"><span>새 설치비 (원)</span><input id="fB" type="number" step="100"></label>
+<label class="f"><span>새 월 요금 (원)</span><input id="pB" type="number" value="33000" step="1000"></label>
+<label class="f"><span>현금 사은품 (원)<small>가입처에서 확정 안내받은 금액만</small></span><input id="gift" type="number" value="0" step="10000"></label>
+</div>
+<div class="box res" id="r2"></div>
+<div class="box"><h2>새 집에 얼마나 살 예정?</h2>
+<label class="f"><span>거주 예정 (개월)</span><input id="stay" type="number" value="24" min="1" max="120"></label>
+<div class="res" id="r3"></div>
+<div class="cta" id="netCta"><a id="netA" href="#" target="_blank" rel="noopener sponsored">인터넷 가입 혜택 비교하기</a><p>[광고] 제휴 링크입니다. 이사노트가 소정의 수수료를 받습니다.</p></div>
+</div>
+<div class="box tip"><b>위약금 면제는 순서가 중요해요</b><br>새 집에 지금 통신사가 들어오지 않으면 위약금 없이 해지할 수 있어요. ① 이전 설치부터 신청 → ② 기사 방문으로 ‘설치 불가’ 판정과 기록 받기 → ③ 그다음 해지. 해지부터 하면 면제 근거를 잃을 수 있어요. 이전 설치는 이사 1~2주 전에 예약해 두세요.</div>
+</div>
+
+<div id="p3" style="display:none">
+<div class="box"><h2>이사업체 계약 전 체크</h2>
+<label class="cl"><input type="checkbox" id="k1"><span>방문 견적 받기<small>짐 양을 직접 보고 금액을 정해야 당일 추가 요금 다툼이 줄어요.</small></span></label>
+<label class="cl"><input type="checkbox" id="k2"><span>허가받은 업체인지 확인<small>화물운송주선사업 허가 업체인지 물어보세요.</small></span></label>
+<label class="cl"><input type="checkbox" id="k3"><span>계약서에 조건 적기<small>짐 양 · 작업 인원 · 차량(톤) · 층수와 엘리베이터 · 사다리차 · 에어컨 철거와 설치 · 보관 여부</small></span></label>
+<label class="cl"><input type="checkbox" id="k4"><span>계약서가 표준약관을 따르는지 확인<small>표준약관은 권고 기준이라 계약서 내용이 먼저예요.</small></span></label>
+<label class="cl"><input type="checkbox" id="k5"><span>계약금과 해약 조건 확인</span></label>
+<label class="cl"><input type="checkbox" id="k6"><span>이사 당일 짐 상태 사진 남기기</span></label>
+<label class="cl"><input type="checkbox" id="k7"><span>파손·분실은 그 자리에서 사고 확인서 받기</span></label>
+<label class="cl"><input type="checkbox" id="k8"><span>짐 받은 날부터 30일 안에 업체에 서면으로 알리기<small>표준약관상 이 기간이 지나면 배상 책임이 사라질 수 있어요.</small></span></label>
+<label class="cl"><input type="checkbox" id="k9"><span>입주청소도 방문 견적과 추가 비용 조건 미리 확인</span></label>
+</div>
+<div class="box"><h2>알아 두면 좋은 숫자</h2>
+<div class="num"><b>69.9%</b><span>포장이사 피해구제 1,493건 중 짐 훼손·파손 비율 (2021~2023, 한국소비자원)</span></div>
+<div class="num"><b>제8조</b><span>이사화물 표준약관: 업체는 계약서 운임을 넘겨 청구하지 못하고 ‘수고비’ 같은 명목도 안 돼요. 내 사정으로 짐이 늘고 업체가 미리 알렸을 때만 예외예요.</span></div>
+<div class="num"><b>24.3%</b><span>청소 서비스 피해구제 중 추가 비용 요구 비율 (2023~2026년 1분기, 한국소비자원)</span></div>
+<div class="num"><b>30일</b><span>파손·분실을 업체에 알려야 하는 기간 (짐 받은 날부터, 표준약관)</span></div>
+</div>
+</div>
+
+<div class="foot">이사노트 · 자료: 주민등록법 제16·40조와 정부24 안내, 주택임대차보호법 제3조와 대법원 99다9981 판결, 이사화물 표준약관(공정거래위원회), 한국소비자원, 통신 3사 이전 설치비(2026년 아정당·다나와 정리)<br>법과 요금은 바뀔 수 있어요. 최종 기준은 각 기관과 통신사 안내예요.</div>
+</div>
+<script>
+const MOVE_URL = "";   // 12.26 디비센스: 계산기 콘텐츠 불가 → 버튼 숨김
+const NET_URL = "https://partners.apps.ajd.co.kr/lead/internet?partnerId=0V649A4E";    // 인터넷 가입 제휴 링크(예: 아정당 파트너스) — 비어 있으면 버튼 숨김
+const $ = i => document.getElementById(i), N = i => +$(i).value || 0;
+const W = ['일','월','화','수','목','금','토'];
+const won = n => Math.round(n).toLocaleString('ko-KR') + '원';
+const md = d => (d.getMonth()+1) + '/' + d.getDate() + '(' + W[d.getDay()] + ')';
+const addD = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+const today = (() => { const t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); })();
+const iso = d => d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+$('mv').value = iso(addD(today, 30));
+
+const ITEMS = [
+ ['quote', -30, '이사업체 견적 2~3곳 받기', '방문 견적이 좋아요. 짐 양을 보고 금액을 정해야 당일 추가 요금 다툼이 줄어요.', o => 1],
+ ['netreq', -14, '인터넷·TV 이전 설치 신청', '이삿날 설치로 예약해요. 새 집에 지금 통신사가 안 들어오면 해지 전에 ‘설치 불가’ 기록부터 받으세요.', o => o.net],
+ ['contract', -14, '이사업체 계약서 받기', '짐 양·인원·차량·층수·사다리차·에어컨 철거까지 계약서에 적어 두세요.', o => 1],
+ ['waste', -7, '버릴 짐 정리 · 대형 폐기물 신고', '구청 누리집이나 앱에서 신고하고 배출 스티커를 붙여요.', o => 1],
+ ['gas', -7, '도시가스 정산 · 새 집 개통 예약', '새 집은 기사 방문이 필요해서 미리 예약해요.', o => o.gas],
+ ['fee', -3, '관리비·공과금 정산 날짜 잡기', '나가는 집 관리사무소에 이삿날을 알리고 중간 정산해요.', o => 1],
+ ['pack', -1, '귀중품·서류는 따로 챙기기', '현금·통장·계약서·상비약은 직접 들고 가요.', o => 1],
+ ['regchk', 0, '잔금 전에 등기부등본 다시 보기', '그사이 근저당 같은 새 권리가 생겼는지 확인해요.', o => o.rent],
+ ['photo', 0, '짐 들이기 전에 새 집 사진 찍기', '하자와 파손 다툼에 대비해요.', o => 1],
+ ['damage', 0, '짐 확인 · 파손은 바로 사진과 사고 확인서', '파손·분실은 짐 받은 날부터 30일 안에 업체에 알려야 배상받을 수 있어요(표준약관).', o => 1],
+ ['jeonip', 0, '전입신고 (정부24 · 주민센터)', '기한은 14일이지만 이삿날 바로 하는 게 좋아요. 수수료는 없어요.', o => 1],
+ ['hwak', 0, '확정일자 받기', '전입신고와 같은 날 받아 두세요. 대항력은 지금은 입주+전입신고 다음 날 0시부터 생겨요(즉시 생기게 바꾸는 개정 추진 중).', o => o.rent],
+ ['netchk', 0, '인터넷 설치 확인', '', o => o.net],
+ ['mail', 1, '우편물 주소 이전 신청', '정부24 전입신고 때 같이 신청할 수 있어요. 수수료·기간은 신청 화면에서 확인해요.', o => 1],
+ ['addr', 3, '카드·은행·보험 주소 바꾸기', '전입신고만으로 다 바뀌지 않아요.', o => 1],
+ ['carins', 3, '자동차보험 주소 바꾸기', '차량 등록 주소가 같이 바뀌는지도 확인해요.', o => o.car],
+ ['kid', 3, '아이 전학 절차', '전입신고 뒤 새 학교·교육지원청 안내를 따라요.', o => o.kid],
+ ['dead', 14, '전입신고 기한', '이 날까지 안 하면 5만 원 이하 과태료가 나올 수 있어요.', o => 1, 'warn'],
+];
+const done = {};
+function dlabel(n){ return n === 0 ? '이삿날' : (n < 0 ? 'D' + n : 'D+' + n); }
+function calc1(){
+  const v = $('mv').value; if (!v) return;
+  const [y, m, d] = v.split('-').map(Number), mv = new Date(y, m-1, d);
+  const o = { rent: $('own').value === 'rent', net: $('cNet').checked, gas: $('cGas').checked, car: $('cCar').checked, kid: $('cKid').checked };
+  const dead = addD(mv, 14), left = Math.round((dead - today) / 864e5);
+  $('dl').innerHTML = '<div class="k">전입신고 기한</div><div class="v">' + md(dead) + '까지</div>'
+    + '<p>이사한 날부터 14일 안 · 넘기면 5만 원 이하 과태료 · ' + (left >= 0 ? '오늘부터 ' + left + '일 남았어요' : '기한이 지났어요. 바로 신고하세요') + '</p>'
+    + (o.rent ? '<p>세입자라면 이삿날 전입신고와 확정일자를 같이 하세요.</p>' : '');
+  let h = '', last = null;
+  for (const [k, off, t, s, c, cls] of ITEMS) {
+    if (!c(o)) continue;
+    const dt = addD(mv, off), past = dt < today && !done[k];
+    if (off !== last) { h += '<div class="day' + (dt < today ? ' past' : '') + '"><span class="d">' + dlabel(off) + '</span>' + md(dt) + '</div>'; last = off; }
+    h += '<label class="todo' + (done[k] ? ' done' : '') + (cls ? ' ' + cls : '') + '"><input type="checkbox" id="td_' + k + '"' + (done[k] ? ' checked' : '') + '><span><b>' + t + (past && cls !== 'warn' ? '<span class="now">지금 바로</span>' : '') + '</b>' + (s ? '<small>' + s + '</small>' : '') + '</span></label>';
+  }
+  $('tl').innerHTML = h;
+}
+document.addEventListener('change', e => { const id = e.target.id || ''; if (id.startsWith('td_')) { done[id.slice(3)] = e.target.checked; calc1(); } });
+
+const FEE = { KT: { n: [36000, 45000], t: [56200, 71250] }, SK: { n: [36300, 45375], t: [56100, 70125] }, LG: { n: [36300, 45375], t: [56100, 70125] } };
+function fillFee(){ const f = FEE[$('car').value][$('prod').value][+$('when').value]; $('fA').value = f; $('fB').value = f; }
+function calc2(){
+  const mo = Math.max(1, N('mo'));
+  const A = N('fA') + N('pA') * mo, B = N('pen') + N('fB') - N('gift') + N('pB') * mo;
+  const mx = Math.max(A, B, 1), d = Math.abs(A - B);
+  const verdict = d < 1 ? '두 방법이 같아요' : (A < B ? '<b>옮기기</b>가 ' : '<b>새로 가입</b>이 ') + '<span class="big">' + won(d) + '</span> 덜 들어요';
+  $('r2').innerHTML = '<h2>' + mo + '개월 동안 드는 돈</h2>'
+    + '<div class="row"><span>A. 옮기기</span><b>' + won(A) + '</b></div><div class="bar" style="width:' + (A / mx * 100) + '%"></div>'
+    + '<div class="row"><span>B. 해지하고 새로 가입</span><b>' + won(B) + '</b></div><div class="bar b" style="width:' + (B / mx * 100) + '%"></div>'
+    + '<p style="margin:12px 0 0">' + verdict + '</p>'
+    + '<p class="note">A = 이전 설치비 + 월 요금×기간 · B = 위약금 + 새 설치비 − 사은품 + 새 월 요금×기간</p>';
+  const days = N('stay') * 30.4, tv = $('prod').value === 't';
+  let r;
+  if (days < 61) r = '무약정';
+  else if (days <= 90) r = tv ? 'KT·LG 선불 인터넷 + TV 무약정' : 'KT·LG 선불 인터넷';
+  else if (days <= 150) r = tv ? 'SK 1년 약정' : 'KT·LG 선불 인터넷';
+  else if (days < 335) r = tv ? 'KT 1년 약정' : 'KT·LG 선불 인터넷';
+  else r = '3년 약정 (통신 3사 모두)';
+  $('r3').innerHTML = '<p style="margin:6px 0 0">추천: <b>' + r + '</b></p><p class="note">거주 기간별 추천은 다나와 정리(2026) 기준이에요. 사은품·위약금 조건에 따라 달라질 수 있어요.</p>';
+}
+function tab(n){ for (const i of [1,2,3]) { $('p' + i).style.display = i === n ? '' : 'none'; $('t' + i).classList.toggle('on', i === n); } }
+for (const i of ['mv','own','cNet','cGas','cCar','cKid']) { $(i).addEventListener('input', calc1); $(i).addEventListener('change', calc1); }
+for (const i of ['car','prod','when']) $(i).addEventListener('change', () => { fillFee(); calc2(); });
+for (const i of ['pA','mo','fA','pen','fB','pB','gift','stay']) $(i).addEventListener('input', calc2);
+if (MOVE_URL) { $('moveA').href = MOVE_URL; $('moveCta').style.display = 'block'; }
+if (NET_URL) { $('netA').href = NET_URL; $('netCta').style.display = 'block'; }
+fillFee(); calc1(); calc2();
+</script><script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body></html>
